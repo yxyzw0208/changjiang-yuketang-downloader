@@ -8,3 +8,6 @@ captures*/
 downloads/
 *.log
 *.part
+build/
+dist/
+*.exe

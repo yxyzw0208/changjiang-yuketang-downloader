@@ -14,7 +14,19 @@
 - 任务失败时显示原因，可一键重试；完成后可打开 PDF 或下载目录。
 - 全部请求通过本地 Chromium Profile 发出，不保存账号密码。
 
-## 环境准备
+## 运行方式
+
+### 方式一：单文件程序（推荐）
+
+如果目录里已经有打包好的单文件程序，直接双击：
+
+```text
+雨课堂课件下载器.exe
+```
+
+无需 Python，无需 bat 脚本。点击后会自动打开本地界面；首次运行或登录过期时弹出扫码窗口，登录成功后登录窗口自动关闭。程序数据保存在 exe 同一目录的 `data/` 和 `downloads/` 中。仓库不直接提交这个约 77 MB 的二进制文件，可按“构建单文件程序”一节生成。
+
+### 方式二：从源码运行
 
 需要 Python 3.12 和本机已安装的 Chrome 或 Edge。
 
@@ -23,19 +35,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## 快速启动
-
-双击：
-
-```text
-run.bat
-```
-
-或在 PowerShell 中运行：
+然后在 PowerShell 中运行：
 
 ```powershell
 .\.venv\Scripts\python.exe run.py
 ```
+
+也可以双击 `run.bat`；bat 只是源码启动的一种快捷方式，不是必需的。
 
 启动后会自动打开本地界面：
 
@@ -43,7 +49,7 @@ run.bat
 http://127.0.0.1:8765
 ```
 
-首次启动或登录失效时会弹出 Chromium 窗口；用微信或雨课堂 App 扫码即可。登录成功后登录窗口会自动关闭，后续操作都在本地界面里完成。请保持命令行窗口运行，关闭命令行窗口即退出程序。
+使用扫码登录时，在浏览器窗口中用微信或雨课堂 App 完成即可。请保持程序窗口运行，关闭窗口即退出程序。
 
 ## 使用步骤
 
@@ -87,7 +93,9 @@ docs/
   platform-notes.md  已验证的平台接口与数据结构
 tools/
   test_ui_e2e.py     本地界面端到端检查脚本
-run.py / run.bat     启动入口
+run.py / run.bat     源码启动入口
+YutangDownloader.spec  PyInstaller 打包配置
+requirements-build.txt 打包依赖
 data/                浏览器 Profile、异常日志（不要分享）
 downloads/           下载结果
 ```
@@ -100,6 +108,15 @@ downloads/           下载结果
 - FastAPI + Uvicorn + Playwright（async）
 - Pillow + img2pdf 用于 PDF 合并
 
+## 构建单文件程序
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm YutangDownloader.spec
+```
+
+产物为 `dist\YutangDownloader.exe`，可复制并重命名为 `雨课堂课件下载器.exe`。打包后的程序会在 exe 所在目录读写 `data/` 和 `downloads/`。
+
 ## 验证
 
 已手工/脚本验证：
@@ -109,7 +126,8 @@ downloads/           下载结果
 - 课堂列表与课件预览；
 - 下载 148 页，PDF 页数 148，页面尺寸正确；
 - 同一课堂重复下载会跳过已有文件；
-- 本地界面无控制台错误。
+- 本地界面无控制台错误；
+- 单文件 exe 在隔离目录中完成登录态读取、148 页下载并生成 148 页 PDF。
 
 登录态和下载结果分别保存在本地 `data/`、`downloads/` 目录，均已写入 `.gitignore`，不会进入仓库。
 

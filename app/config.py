@@ -1,9 +1,18 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+if getattr(sys, "frozen", False):
+    # PyInstaller：用户数据放在 exe 旁边，程序资源从解包目录读取。
+    ROOT = Path(sys.executable).resolve().parent
+    RESOURCE_ROOT = Path(getattr(sys, "_MEIPASS", ROOT))
+else:
+    ROOT = Path(__file__).resolve().parents[1]
+    RESOURCE_ROOT = ROOT
+
+WEB_DIR = RESOURCE_ROOT / "app" / "web"
 DATA_DIR = ROOT / "data"
 PROFILE_DIR = DATA_DIR / "profile"
 STORAGE_STATE = DATA_DIR / "storage_state.json"
@@ -20,4 +29,3 @@ FORCE_HEADED = os.getenv("YT_HEADED", "0") == "1"
 
 MAX_SLIDE_CONCURRENCY = int(os.getenv("YT_SLIDE_CONCURRENCY", "6"))
 MAX_JOB_CONCURRENCY = int(os.getenv("YT_JOB_CONCURRENCY", "2"))
-

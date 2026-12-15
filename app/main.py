@@ -15,10 +15,8 @@ from pydantic import BaseModel, Field
 
 from .adapter import YuketangAdapter
 from .browser import ApiError, AuthExpired, BrowserManager, RemoteError, UrlExpired
-from .config import APP_HOST, APP_PORT, DATA_DIR, DOWNLOADS_DIR, ROOT
+from .config import APP_HOST, APP_PORT, DATA_DIR, DOWNLOADS_DIR, ROOT, WEB_DIR
 from .downloader import JobManager
-
-WEB_DIR = Path(__file__).resolve().parent / "web"
 
 
 @asynccontextmanager
