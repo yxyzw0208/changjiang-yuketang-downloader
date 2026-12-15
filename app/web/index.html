@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雨课堂课件下载器</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">雨</div>
+        <div>
+          <h1>雨课堂课件下载器</h1>
+          <p>长江雨课堂 · 选定课堂，一键归档课件</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="loginStatus" class="status-chip">
+          <span class="status-dot"></span>
+          <span id="loginStatusText">检测登录状态…</span>
+        </div>
+        <button id="loginBtn" class="btn btn-ghost" type="button">登录</button>
+      </div>
+    </header>
+
+    <div id="loginBanner" class="banner hidden">
+      <div>
+        <strong>需要登录长江雨课堂</strong>
+        <span id="loginBannerText">点击右侧按钮，在浏览器窗口中扫码登录。</span>
+      </div>
+      <button id="bannerLoginBtn" class="btn btn-primary btn-sm" type="button">打开登录窗口</button>
+    </div>
+
+    <main class="layout">
+      <aside class="card side-card">
+        <div class="card-head">
+          <div>
+            <h2>课程</h2>
+            <p class="sub" id="courseCount">登录后加载课程</p>
+          </div>
+          <button id="refreshBtn" class="icon-btn" type="button" title="刷新课程" aria-label="刷新课程">↻</button>
+        </div>
+        <div class="seg" id="identityTabs">
+          <button class="seg-btn active" type="button" data-identity="2">我听的课</button>
+          <button class="seg-btn" type="button" data-identity="1">我教的课</button>
+        </div>
+        <div class="search">
+          <span class="search-icon">⌕</span>
+          <input id="courseSearch" type="search" autocomplete="off" placeholder="搜索课程、班级或教师">
+        </div>
+        <div id="courseList" class="course-list"></div>
+      </aside>
+
+      <section class="content">
+        <div class="card lessons-card">
+          <div class="card-head lesson-head">
+            <div class="lesson-heading">
+              <h2 id="lessonHeading">选择课堂</h2>
+              <p class="sub" id="lessonSub">从左侧选择一门课程后查看课堂</p>
+            </div>
+            <div id="lessonToolbar" class="toolbar hidden">
+              <label class="select-all">
+                <input type="checkbox" id="selectAll">
+                <span>全选</span>
+              </label>
+              <span id="selectedCount" class="count-text">已选 0 个</span>
+              <button id="downloadBtn" class="btn btn-primary" type="button" disabled>下载所选课件</button>
+            </div>
+          </div>
+          <div id="lessonList" class="lesson-list"></div>
+        </div>
+
+        <div class="card jobs-card">
+          <div class="card-head">
+            <div>
+              <h2>下载任务</h2>
+              <p class="sub">逐页保存幻灯片，自动合并为一份 PDF</p>
+            </div>
+            <button id="clearJobsBtn" class="btn btn-ghost btn-sm" type="button">清除已完成</button>
+          </div>
+          <div id="jobList" class="job-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      下载目录：<span id="downloadDir">D:\class\downloads</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
