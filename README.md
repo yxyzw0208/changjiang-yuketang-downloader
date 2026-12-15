@@ -18,6 +18,8 @@
 
 ### 方式一：单文件程序（推荐）
 
+从 [v0.1.0 Release](https://github.com/yxyzw0208/changjiang-yuketang-downloader/releases/tag/v0.1.0) 下载附件（当前 GitHub 显示的附件名为 `default.exe`，下载后可重命名为 `雨课堂课件下载器.exe`）。
+
 如果目录里已经有打包好的单文件程序，直接双击：
 
 ```text
